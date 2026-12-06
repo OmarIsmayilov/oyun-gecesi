@@ -1,0 +1,111 @@
+// Oyun Gecəsi — core: rendering helpers, home screen, shared player list
+const App = (() => {
+  const root = () => document.getElementById('app');
+  const COLORS = ['#8b5cf6', '#ec4899', '#f59e0b', '#22c55e', '#3b82f6', '#ef4444', '#14b8a6', '#f97316', '#a855f7', '#06b6d4', '#84cc16', '#e11d48'];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const colorOf = (name) => {
+    let h = 0;
+    for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return COLORS[h % COLORS.length];
+  };
+  const avatar = (name, cls = 'avatar') =>
+    `<div class="${cls}" style="background:${colorOf(name)}">${esc(name.trim()[0] || '?').toUpperCase()}</div>`;
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const vibrate = (ms = 30) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} };
+
+
+  // In-page replacements for alert/confirm (those are blocked in sandboxed frames and look poor on iOS)
+  function toast(text) {
+    const t = document.createElement('div');
+    t.className = 'toast'; t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add('out'), 2200);
+    setTimeout(() => t.remove(), 2600);
+  }
+  function ask(text, onYes, yesLabel = 'Bəli') {
+    const ov = document.createElement('div');
+    ov.className = 'sheet-ov';
+    ov.innerHTML = `<div class="sheet fade-in"><div class="grip"></div>
+      <p class="center" style="font-size:20px;margin:8px 0 18px"></p>
+      <button class="btn" data-y></button><button class="btn ghost" data-n style="margin-top:6px">Xeyr</button></div>`;
+    ov.querySelector('p').textContent = text;
+    ov.querySelector('[data-y]').textContent = yesLabel;
+    document.body.appendChild(ov);
+    const close = () => ov.remove();
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    ov.querySelector('[data-n]').onclick = close;
+    ov.querySelector('[data-y]').onclick = () => { close(); onYes(); };
+  }
+
+  // Render: html string + map of [data-act] handlers
+  function render(html, actions = {}, opts = {}) {
+    const el = root();
+    el.className = 'fade-in ' + (opts.cls || '');
+    el.innerHTML = html;
+    el.querySelectorAll('[data-act]').forEach((node) => {
+      const [name, arg] = node.dataset.act.split(':');
+      const fn = actions[name];
+      if (fn) node.addEventListener('click', (e) => fn(arg, e, node));
+    });
+    window.scrollTo(0, 0);
+    void el.offsetWidth; // restart animation
+    return el;
+  }
+
+  // Players persist between games
+  const Players = {
+    get() { try { return JSON.parse(localStorage.getItem('og_players')) || []; } catch (_) { return []; } },
+    set(list) { localStorage.setItem('og_players', JSON.stringify(list)); },
+  };
+
+  // Game catalogue — everything unlocked; only Murder is built so far
+  const GAMES = [
+    { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', ready: true },
+    { id: 'mafia', name: 'Mafiya', emoji: '🌙', desc: 'Gecə qatil ov edir, gündüz şəhər səs verir', grad: 'linear-gradient(135deg,#1e1b4b,#6366f1)', ready: true },
+    { id: 'impostor', name: 'Saxtakar', emoji: '🕵️', desc: 'Hamı sözü bilir, biri bilmir', grad: 'linear-gradient(135deg,#9a3412,#f97316)', ready: true },
+    { id: 'spy', name: 'Casus', emoji: '🗺️', desc: 'Məkanı bilməyən casusu tap', grad: 'linear-gradient(135deg,#064e3b,#10b981)' },
+    { id: 'werewolf', name: 'Canavar', emoji: '🐺', desc: 'Kənddə canavarlar gizlənib', grad: 'linear-gradient(135deg,#312e81,#8b5cf6)' },
+    { id: 'truth', name: 'Doğruluq / Cəsarət', emoji: '🎯', desc: 'Klassik qrup oyunu', grad: 'linear-gradient(135deg,#831843,#ec4899)' },
+    { id: 'never', name: 'Heç vaxt etməmişəm', emoji: '🙊', desc: 'Sirlər açılır', grad: 'linear-gradient(135deg,#78350f,#f59e0b)' },
+    { id: 'rather', name: 'Hansını seçərdin?', emoji: '⚖️', desc: 'Çətin seçimlər', grad: 'linear-gradient(135deg,#134e4a,#14b8a6)' },
+    { id: 'fake', name: 'Uydurma', emoji: '🎭', desc: 'Kim fərqli tapşırıq aldı?', grad: 'linear-gradient(135deg,#4c1d95,#d946ef)' },
+  ];
+  const games = {}; // registered implementations
+
+  function home() {
+    const card = (g) => `
+      <button class="game-card ${g.ready ? '' : 'soon'}" style="background:${g.grad}" data-act="open:${g.id}">
+        ${g.ready ? '' : '<span class="badge">Tezliklə</span>'}
+        <div class="emoji">${g.emoji}</div>
+        <div><div class="name">${esc(g.name)}</div><div class="desc">${esc(g.desc)}</div></div>
+      </button>`;
+    render(`
+      <div class="hero">
+        <h1>Oyun Gecəsi 🎲</h1>
+        <div class="muted">Bir telefon, bütün dostlar. Hər şey pulsuzdur və açıqdır.</div>
+      </div>
+      <div class="section-title">Gizli rol oyunları</div>
+      <div class="grid">${GAMES.slice(0, 5).map(card).join('')}</div>
+      <div class="section-title">Əyləncəli qrup oyunları</div>
+      <div class="grid">${GAMES.slice(5).map(card).join('')}</div>
+    `, {
+      open: (id) => {
+        if (games[id]) games[id].start();
+        else toast('Bu oyun hələ hazırlanır — tezliklə əlavə olunacaq!');
+      },
+    });
+  }
+
+  return {
+    start: home, home, render, toast, ask, esc, avatar, colorOf, shuffle, vibrate, Players,
+    register(id, impl) { games[id] = impl; },
+  };
+})();
