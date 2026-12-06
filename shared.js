@@ -13,21 +13,11 @@ App.ui = (() => {
     return close;
   }
 
-  // Saved groups: every group that starts a game is remembered
-  const GKEY = 'og_groups';
-  const loadGroups = () => { try { return JSON.parse(localStorage.getItem(GKEY)) || []; } catch (_) { return []; } };
-  const saveGroup = (names) => {
-    const key = names.join('|').toLowerCase();
-    const groups = loadGroups().filter((g) => g.join('|').toLowerCase() !== key);
-    groups.unshift(names);
-    localStorage.setItem(GKEY, JSON.stringify(groups.slice(0, 12)));
-  };
-
   // "Kim oynayır?" screen. opts: { title, recommended, warnText, cls, onBack, onHelp, onNext(names) }
   function players(opts) {
     let list = Players.get();
     const draw = () => {
-      const groups = loadGroups();
+      const groups = App.Groups.all();
       render(`
         <div class="topbar"><button class="icon-btn" data-act="back">‹</button><div class="title">${esc(opts.title)}</div>
           <button class="icon-btn" data-act="help">?</button></div>
@@ -48,13 +38,13 @@ App.ui = (() => {
         back: opts.onBack, help: opts.onHelp,
         remove: (i) => { list.splice(+i, 1); Players.set(list); draw(); },
         groups: () => sheet(`<h2>Qrup seç</h2><div class="stack" style="gap:8px">
-            ${groups.map((g, i) => `<button class="group-btn" data-g="${i}">${g.map(esc).join(', ')}<span>›</span></button>`).join('')}</div>`,
+            ${groups.map((g, i) => `<button class="group-btn" data-g="${i}"><span class="gb-text">${g.name ? `<strong>${esc(g.name)}</strong><br>` : ''}${g.players.map(esc).join(', ')}</span><span>›</span></button>`).join('')}</div>`,
           (el, close) => el.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => {
-            list = groups[+b.dataset.g].slice(); Players.set(list); close(); draw();
+            list = groups[+b.dataset.g].players.slice(); Players.set(list); close(); draw();
           })),
         next: () => {
           if (list.length < 2) return App.toast('Ən azı 2 oyunçu lazımdır');
-          const go = () => { saveGroup(list); opts.onNext(list.slice()); };
+          const go = () => { App.Groups.remember(list); opts.onNext(list.slice()); };
           if (list.length >= opts.recommended) return go();
           sheet(`<p class="center" style="font-size:20px;margin:8px 0 18px">${esc(opts.warnText)}</p>
             <button class="btn" data-a>Oyunçu əlavə et</button>
@@ -150,5 +140,5 @@ App.ui = (() => {
     });
   }
 
-  return { sheet, players, peekHtml, bindPeek, suspense, numberSheet, saveGroup };
+  return { sheet, players, peekHtml, bindPeek, suspense, numberSheet };
 })();

@@ -66,6 +66,36 @@ const App = (() => {
     set(list) { localStorage.setItem('og_players', JSON.stringify(list)); },
   };
 
+  // Saved groups: [{ id, name, players: [] }]. Old format (array of names) is migrated on read.
+  const Groups = {
+    KEY: 'og_groups',
+    all() {
+      let raw;
+      try { raw = JSON.parse(localStorage.getItem(this.KEY)) || []; } catch (_) { raw = []; }
+      const list = raw.map((g, i) => (Array.isArray(g) ? { id: 'g' + Date.now().toString(36) + i, name: '', players: g } : g))
+        .filter((g) => g && Array.isArray(g.players));
+      if (raw.some(Array.isArray)) this.write(list); // persist migrated ids so edit/delete can find them
+      return list;
+    },
+    write(list) { localStorage.setItem(this.KEY, JSON.stringify(list.slice(0, 30))); },
+    sameSet: (a, b) => a.length === b.length && a.every((n) => b.some((m) => m.toLowerCase() === n.toLowerCase())),
+    // Called when a game starts: bump the matching group to the top, or remember a new unnamed one
+    remember(players) {
+      const list = this.all();
+      const i = list.findIndex((g) => this.sameSet(g.players, players));
+      const g = i >= 0 ? list.splice(i, 1)[0] : { id: 'g' + Date.now().toString(36), name: '', players: players.slice() };
+      list.unshift(g); this.write(list);
+    },
+    upsert(group) {
+      const list = this.all();
+      const i = list.findIndex((g) => g.id === group.id);
+      if (i >= 0) list[i] = group; else list.unshift(group);
+      this.write(list);
+    },
+    remove(id) { this.write(this.all().filter((g) => g.id !== id)); },
+    label: (g) => g.name || g.players.join(', '),
+  };
+
   // Game catalogue — everything unlocked; only Murder is built so far
   const GAMES = [
     { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', ready: true },
@@ -81,6 +111,7 @@ const App = (() => {
   const games = {}; // registered implementations
 
   function home() {
+    const cur = Players.get();
     const card = (g) => `
       <button class="game-card ${g.ready ? '' : 'soon'}" style="background:${g.grad}" data-act="open:${g.id}">
         ${g.ready ? '' : '<span class="badge">Tezliklə</span>'}
@@ -92,11 +123,16 @@ const App = (() => {
         <h1>Oyun Gecəsi 🎲</h1>
         <div class="muted">Bir telefon, bütün dostlar. Hər şey pulsuzdur və açıqdır.</div>
       </div>
+      <button class="who-card" data-act="groups">
+        <div class="row"><strong class="grow">👥 Oyunçular${cur.length ? ` (${cur.length})` : ''}</strong><span class="muted">Qruplar ›</span></div>
+        <div class="who-list">${cur.length ? cur.map((n) => `<span class="chip-name">${esc(n)}</span>`).join('') : '<span class="muted">Qrup yarat və ya oyunçu əlavə et</span>'}</div>
+      </button>
       <div class="section-title">Gizli rol oyunları</div>
       <div class="grid">${GAMES.slice(0, 5).map(card).join('')}</div>
       <div class="section-title">Əyləncəli qrup oyunları</div>
       <div class="grid">${GAMES.slice(5).map(card).join('')}</div>
     `, {
+      groups: () => App.groupsScreen(),
       open: (id) => {
         if (games[id]) games[id].start();
         else toast('Bu oyun hələ hazırlanır — tezliklə əlavə olunacaq!');
@@ -105,7 +141,7 @@ const App = (() => {
   }
 
   return {
-    start: home, home, render, toast, ask, esc, avatar, colorOf, shuffle, vibrate, Players,
+    start: home, home, render, toast, ask, esc, avatar, colorOf, shuffle, vibrate, Players, Groups,
     register(id, impl) { games[id] = impl; },
   };
 })();
