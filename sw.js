@@ -1,5 +1,5 @@
-const CACHE = 'oyun-gecesi-v5';
-const FILES = ['./', './index.html', './styles.css', './app.js', './shared.js', './groups.js', './words.js', './murder.js', './impostor.js', './mafia.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'oyun-gecesi-v6';
+const FILES = ['./', './index.html', './styles.css', './app.js', './shared.js', './groups.js', './words.js', './murder.js', './impostor.js', './mafia.js', './werewolf.js', './spy.js', './artist.js', './teams.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));

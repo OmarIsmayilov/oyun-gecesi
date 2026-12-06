@@ -96,25 +96,23 @@ const App = (() => {
     label: (g) => g.name || g.players.join(', '),
   };
 
-  // Game catalogue — everything unlocked; only Murder is built so far
+  // Game catalogue — everything unlocked. section: 'role' (gizli rol) or 'team' (komanda)
   const GAMES = [
-    { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', ready: true },
-    { id: 'mafia', name: 'Mafiya', emoji: '🌙', desc: 'Gecə qatil ov edir, gündüz şəhər səs verir', grad: 'linear-gradient(135deg,#1e1b4b,#6366f1)', ready: true },
-    { id: 'impostor', name: 'Saxtakar', emoji: '🕵️', desc: 'Hamı sözü bilir, biri bilmir', grad: 'linear-gradient(135deg,#9a3412,#f97316)', ready: true },
-    { id: 'spy', name: 'Casus', emoji: '🗺️', desc: 'Məkanı bilməyən casusu tap', grad: 'linear-gradient(135deg,#064e3b,#10b981)' },
-    { id: 'werewolf', name: 'Canavar', emoji: '🐺', desc: 'Kənddə canavarlar gizlənib', grad: 'linear-gradient(135deg,#312e81,#8b5cf6)' },
-    { id: 'truth', name: 'Doğruluq / Cəsarət', emoji: '🎯', desc: 'Klassik qrup oyunu', grad: 'linear-gradient(135deg,#831843,#ec4899)' },
-    { id: 'never', name: 'Heç vaxt etməmişəm', emoji: '🙊', desc: 'Sirlər açılır', grad: 'linear-gradient(135deg,#78350f,#f59e0b)' },
-    { id: 'rather', name: 'Hansını seçərdin?', emoji: '⚖️', desc: 'Çətin seçimlər', grad: 'linear-gradient(135deg,#134e4a,#14b8a6)' },
-    { id: 'fake', name: 'Uydurma', emoji: '🎭', desc: 'Kim fərqli tapşırıq aldı?', grad: 'linear-gradient(135deg,#4c1d95,#d946ef)' },
+    { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', section: 'role' },
+    { id: 'mafia', name: 'Mafiya', emoji: '🌙', desc: 'Don, Kamikadze, Manyak və daha çox', grad: 'linear-gradient(135deg,#1e1b4b,#6366f1)', section: 'role' },
+    { id: 'werewolf', name: 'Canavar', emoji: '🐺', desc: 'Kənddə canavarlar gizlənib', grad: 'linear-gradient(135deg,#312e81,#8b5cf6)', section: 'role' },
+    { id: 'impostor', name: 'Saxtakar', emoji: '🕵️', desc: 'Hamı sözü bilir, biri bilmir', grad: 'linear-gradient(135deg,#9a3412,#f97316)', section: 'role' },
+    { id: 'spy', name: 'Casus', emoji: '🗺️', desc: 'Məkanı bilməyən casusu tap', grad: 'linear-gradient(135deg,#064e3b,#10b981)', section: 'role' },
+    { id: 'artist', name: 'Saxta Rəssam', emoji: '🎨', desc: 'Birlikdə çəkin, saxtakarı tapın', grad: 'linear-gradient(135deg,#701a75,#d946ef)', section: 'role' },
+    { id: 'mime', name: 'Pantomima', emoji: '🤹', desc: 'Danışmadan göstər, komandan tapsın', grad: 'linear-gradient(135deg,#164e63,#06b6d4)', section: 'team' },
+    { id: 'alias', name: 'Söz İzahı', emoji: '💬', desc: 'Sözü demədən izah et', grad: 'linear-gradient(135deg,#78350f,#f59e0b)', section: 'team' },
   ];
   const games = {}; // registered implementations
 
   function home() {
     const cur = Players.get();
     const card = (g) => `
-      <button class="game-card ${g.ready ? '' : 'soon'}" style="background:${g.grad}" data-act="open:${g.id}">
-        ${g.ready ? '' : '<span class="badge">Tezliklə</span>'}
+      <button class="game-card" style="background:${g.grad}" data-act="open:${g.id}">
         <div class="emoji">${g.emoji}</div>
         <div><div class="name">${esc(g.name)}</div><div class="desc">${esc(g.desc)}</div></div>
       </button>`;
@@ -128,9 +126,9 @@ const App = (() => {
         <div class="who-list">${cur.length ? cur.map((n) => `<span class="chip-name">${esc(n)}</span>`).join('') : '<span class="muted">Qrup yarat və ya oyunçu əlavə et</span>'}</div>
       </button>
       <div class="section-title">Gizli rol oyunları</div>
-      <div class="grid">${GAMES.slice(0, 5).map(card).join('')}</div>
-      <div class="section-title">Əyləncəli qrup oyunları</div>
-      <div class="grid">${GAMES.slice(5).map(card).join('')}</div>
+      <div class="grid">${GAMES.filter((g) => g.section === 'role').map(card).join('')}</div>
+      <div class="section-title">Komanda oyunları</div>
+      <div class="grid">${GAMES.filter((g) => g.section === 'team').map(card).join('')}</div>
     `, {
       groups: () => App.groupsScreen(),
       open: (id) => {
