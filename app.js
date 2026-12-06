@@ -105,6 +105,8 @@ const App = (() => {
     { id: 'spy', name: 'Casus', emoji: '🗺️', desc: 'Məkanı bilməyən casusu tap', grad: 'linear-gradient(135deg,#064e3b,#10b981)', section: 'role' },
     { id: 'artist', name: 'Saxta Rəssam', emoji: '🎨', desc: 'Birlikdə çəkin, saxtakarı tapın', grad: 'linear-gradient(135deg,#701a75,#d946ef)', section: 'role' },
     { id: 'mime', name: 'Pantomima', emoji: '🤹', desc: 'Danışmadan göstər, komandan tapsın', grad: 'linear-gradient(135deg,#164e63,#06b6d4)', section: 'team' },
+    { id: 'forehead', name: 'Alnındakı Ad', emoji: '🤳', desc: 'Telefonu alnına qoy, sözü tap', grad: 'linear-gradient(135deg,#0e7490,#a3e635)', section: 'team' },
+    { id: 'bomb', name: 'Bomba', emoji: '💣', desc: 'Söz de, ötür, partlama!', grad: 'linear-gradient(135deg,#450a0a,#f97316)', section: 'team' },
     { id: 'alias', name: 'Söz İzahı', emoji: '💬', desc: 'Sözü demədən izah et', grad: 'linear-gradient(135deg,#78350f,#f59e0b)', section: 'team' },
   ];
   const games = {}; // registered implementations
@@ -127,7 +129,7 @@ const App = (() => {
       </button>
       <div class="section-title">Gizli rol oyunları</div>
       <div class="grid">${GAMES.filter((g) => g.section === 'role').map(card).join('')}</div>
-      <div class="section-title">Komanda oyunları</div>
+      <div class="section-title">Komanda və əyləncə oyunları</div>
       <div class="grid">${GAMES.filter((g) => g.section === 'team').map(card).join('')}</div>
     `, {
       groups: () => App.groupsScreen(),
