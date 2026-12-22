@@ -1,4 +1,4 @@
-const CACHE = 'oyun-gecesi-v9';
+const CACHE = 'oyun-gecesi-v10';
 const FILES = ['./', './index.html', './styles.css', './app.js', './shared.js', './groups.js', './words.js', './alias-words.js', './murder.js', './impostor.js', './mafia.js', './werewolf.js', './spy.js', './artist.js', './teams.js', './forehead.js', './bomb.js', './bunker-config.js', './bunker-specials.js', './bunker-logic.js', './bunker-net.js', './bunker.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
