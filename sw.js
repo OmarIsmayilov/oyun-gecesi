@@ -1,5 +1,5 @@
-const CACHE = 'oyun-gecesi-v8';
-const FILES = ['./', './index.html', './styles.css', './app.js', './shared.js', './groups.js', './words.js', './alias-words.js', './murder.js', './impostor.js', './mafia.js', './werewolf.js', './spy.js', './artist.js', './teams.js', './forehead.js', './bomb.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'oyun-gecesi-v9';
+const FILES = ['./', './index.html', './styles.css', './app.js', './shared.js', './groups.js', './words.js', './alias-words.js', './murder.js', './impostor.js', './mafia.js', './werewolf.js', './spy.js', './artist.js', './teams.js', './forehead.js', './bomb.js', './bunker-config.js', './bunker-specials.js', './bunker-logic.js', './bunker-net.js', './bunker.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
@@ -16,6 +16,8 @@ self.addEventListener('activate', (e) => {
 // Network first, fall back to cache (so updates arrive, but it works offline)
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Bunker talks to Firebase live: only this site's own files belong in the cache
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

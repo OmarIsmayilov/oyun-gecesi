@@ -116,8 +116,9 @@ const App = (() => {
     },
   };
 
-  // Game catalogue — everything unlocked. section: 'role' (gizli rol) or 'team' (komanda)
+  // Game catalogue — everything unlocked. section: 'online' (hərə öz telefonundan), 'role' (gizli rol) or 'team' (komanda)
   const GAMES = [
+    { id: 'bunker', name: 'Bunker', emoji: '🏚️', desc: 'Hamıya yer yoxdur: sübut et ki, sən lazımsan', grad: 'linear-gradient(135deg,#292524,#a16207)', section: 'online' },
     { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', section: 'role' },
     { id: 'mafia', name: 'Mafiya', emoji: '🌙', desc: 'Don, Kamikadze, Manyak və daha çox', grad: 'linear-gradient(135deg,#1e1b4b,#6366f1)', section: 'role' },
     { id: 'werewolf', name: 'Canavar', emoji: '🐺', desc: 'Kənddə canavarlar gizlənib', grad: 'linear-gradient(135deg,#312e81,#8b5cf6)', section: 'role' },
@@ -146,6 +147,8 @@ const App = (() => {
         <div class="row"><strong class="grow">👥 Oyunçular${cur.length ? ` (${cur.length})` : ''}</strong><span class="muted">Qruplar ›</span></div>
         <div class="who-list">${cur.length ? cur.map((n) => `<span class="chip-name">${esc(n)}</span>`).join('') : '<span class="muted">Qrup yarat və ya oyunçu əlavə et</span>'}</div>
       </button>
+      <div class="section-title">Hərə öz telefonundan</div>
+      <div class="wide">${GAMES.filter((g) => g.section === 'online').map(card).join('')}</div>
       <div class="section-title">Gizli rol oyunları</div>
       <div class="grid">${GAMES.filter((g) => g.section === 'role').map(card).join('')}</div>
       <div class="section-title">Komanda və əyləncə oyunları</div>
