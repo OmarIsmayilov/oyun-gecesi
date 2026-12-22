@@ -1,14 +1,16 @@
 // Alnındakı Ad — hold the phone on your forehead, friends explain the word, tilt down = found, tilt up = skip.
 (() => {
-  const { render, esc, shuffle, vibrate } = App;
+  const { render, esc, vibrate } = App;
   const { sheet } = App.ui;
 
   const X = (id, name, emoji, list) => ({ id, name, emoji, words: list.split(',').map((w) => ({ w: w.trim() })).filter((x) => x.w) });
   const EXTRA = [
-    X('celebs', 'Məşhurlar', '⭐', 'Messi, Ronaldo, Eynşteyn, Mona Liza, Nizami Gəncəvi, Üzeyir Hacıbəyov, Rəşid Behbudov, Müslüm Maqomayev, Nəsimi, Füzuli, Elon Musk, Maykl Cekson, Napoleon, Kleopatra, Şekspir, Mosart, Pikasso, Bill Geyts, Stiv Cobs, Usain Bolt, Məhəmmədəli, Mo Salah, Neymar, Bethoven, Da Vinçi, Nyuton, Marko Polo, Çarli Çaplin, Natavan, Səməd Vurğun, Mirzə Cəlil, Əli və Nino, Koroğlu, Dədə Qorqud'),
-    X('cartoon', 'Cizgi qəhrəmanları', '🧸', 'Mikki Maus, Tom və Cerri, Şrek, Simba, Pinokkio, Zoluşka, Alladin, Spayderman, Betmen, Supermen, Pikaçu, Sponcbob, Kral Şir, Qarlı qız, Şaxta baba, Cırtdan, Tıq-tıq xanım, Məlik Məmməd, Hulk, Elza, Nemo, Vinni Pux, Kolobok, Qırmızı papaq, Pəri, Div, Əjdaha, Robot, Pinqvin, Panda Po'),
-    X('acts', 'Hərəkətlər', '🕺', 'Rəqs etmək, Üzmək, Velosiped sürmək, Selfi çəkmək, Diş fırçalamaq, Yuxulamaq, Asqırmaq, Gülmək, Ağlamaq, Qaçmaq, Futbol oynamaq, Gitara çalmaq, Yemək bişirmək, Maşın sürmək, Telefonla danışmaq, Ütü çəkmək, Paltar yumaq, Balıq tutmaq, Dağa çıxmaq, Kitab oxumaq, Şəkil çəkmək, Mahnı oxumaq, Boks etmək, Yoqa etmək, Tullanmaq, Xizək sürmək, Çay dəmləmək, Saç daramaq, Əl sıxmaq, Qucaqlamaq'),
-    X('films', 'Filmlər və seriallar', '🎬', 'Titanik, Harri Potter, Üzüklərin Hökmdarı, Ulduz Müharibələri, Avatar, Matris, Yura Parkı, Arslan Kral, Dondurulmuş, Toy Story, Şrek, Hörümçək Adam, Dəmir Adam, Qisasçılar, Bəxt üzüyü, Uzaq sahillərdə, Ögey ana, O olmasın bu olsun, Arşın mal alan, Məhəllə, Qatır Məmməd, Babamın babasının babası, Yeddi oğul istərəm, Dəli Kür, Ad günü, Mavi Ekran, Squid Game, Breaking Bad, Game of Thrones, Friends'),
+    X('celebs', 'Məşhurlar', '⭐', 'Messi, Ronaldo, Neymar, Mbappe, Zidan, Maradona, Mo Salah, Mayk Tayson, Məhəmməd Əli, Usain Bolt, Maykl Cordan, Eynşteyn, Nyuton, Tesla, Mariya Küri, Elon Musk, Bill Geyts, Stiv Cobs, Mark Zukerberq, Napoleon, Kleopatra, Yuli Sezar, Çingiz xan, Atatürk, Leonardo da Vinçi, Mona Liza, Pikasso, Van Qoq, Şekspir, Mosart, Bethoven, Maykl Cekson, Şakira, Rihanna, Biyonse, Eminem, Ledi Qaqa, Tarkan, Sezen Aksu, İbrahim Tatlısəs, Çarli Çaplin, Mister Bin, Cekki Çan, Brüs Li, Leonardo Di Kaprio, Tom Kruz, Brəd Pitt, Ancelina Coli, Arnold Şvartsenegger, Marko Polo, Xristofor Kolumb, Yuri Qaqarin, Nil Armstronq, Kraliça Yelizaveta, Şahzadə Diana'),
+    X('azcelebs', 'Azərbaycan məşhurları', '🇦🇿', 'Nizami Gəncəvi, Füzuli, Nəsimi, Molla Pənah Vaqif, Xurşidbanu Natəvan, Mirzə Ələkbər Sabir, Cəlil Məmmədquluzadə, Səməd Vurğun, Bəxtiyar Vahabzadə, Hüseyn Cavid, Üzeyir Hacıbəyov, Qara Qarayev, Fikrət Əmirov, Müslüm Maqomayev, Rəşid Behbudov, Bülbül, Zeynəb Xanlarova, Alim Qasımov, Vaqif Mustafazadə, Şah İsmayıl Xətai, Koroğlu, Babək, Cavanşir, Nəsirəddin Tusi, Hacı Zeynalabdin Tağıyev, Məmməd Əmin Rəsulzadə, Lütfi Zadə, Tofiq Bəhramov, Qarri Kasparov, Şəhriyar Məmmədyarov, Teymur Rəcəbov, Səttar Bəhlulzadə, Tahir Salahov, Nəsibə Zeynalova, Bəşir Səfəroğlu, Dədə Qorqud, Molla Nəsrəddin, Emin Ağalarov, Eldar Qasımov, Röya, Aygün Kazımova'),
+    X('cartoon', 'Cizgi və nağıl qəhrəmanları', '🧸', 'Mikki Maus, Donald Dak, Tom və Cerri, Şrek, Eşşək (Şrek), Simba, Pinokkio, Zoluşka, Ələddin, Cin, Hörümçək Adam, Betmen, Supermen, Hulk, Dəmir Adam, Kapitan Amerika, Tor, Pikaçu, Sponcbob, Patrik, Elza, Olaf, Nemo, Vinni Pux, Maşa və Ayı, Qırmızı papaq, Üç donuz balası, Ağbəniz, Rapunzel, Su pərisi Ariel, Piter Pen, Karlson, Bakş Banni, Kunq-fu Panda, Minyonlar, Maykl Vazovski, Şimşək Makkuin, Bart Simpson, Skubi-Du, Naruto, Harri Potter, Cırtdan, Məlikməmməd, Göyçək Fatma, Tıq-tıq xanım, Div, Əjdaha, Şaxta baba, Qar qız, Molla Nəsrəddin, Ağıllı Cücə, Bambi, Garfield, Transformers, Çəhrayı Pantera'),
+    X('acts', 'Hərəkətlər', '🕺', 'Rəqs etmək, Üzmək, Velosiped sürmək, Selfi çəkmək, Diş fırçalamaq, Yuxulamaq, Asqırmaq, Ağlamaq, Qaçmaq, Futbol oynamaq, Gitara çalmaq, Yemək bişirmək, Maşın sürmək, Telefonla danışmaq, Ütü çəkmək, Paltar sərmək, Balıq tutmaq, Dağa çıxmaq, Kitab oxumaq, Mahnı oxumaq, Boks etmək, Yoqa etmək, İplə tullanmaq, Xizək sürmək, Çay süzmək, Saç daramaq, Üz qırxmaq, Dodaq boyamaq, Dırnaq tutmaq, Şam üfürmək, Şar şişirtmək, Hədiyyə açmaq, Qar topu atmaq, Ox atmaq, At minmək, Ştanqa qaldırmaq, Basketbol oynamaq, Ağcaqanad qovmaq, Pəncərə silmək, Tozsoran çəkmək, Körpə yatızdırmaq, İynə vurmaq, Pul saymaq, Taksi saxlamaq, Avtobusa çatmaq, Buzda sürüşmək, Soğan doğramaq, Xəmir yoğurmaq, Manqal yelləmək, Kabab çevirmək, Nərd atmaq, Skripka çalmaq, Yallı getmək, Göz vurmaq, Xoruldamaq, Hıçqırmaq, İmtahanda köçürmək, Klaviaturada yazmaq, Divar boyamaq, Ayaqqabı bağlamaq'),
+    X('films', 'Filmlər və seriallar', '🎬', 'Titanik, Harri Potter, Üzüklərin Hökmdarı, Ulduz Müharibələri, Avatar, Matris, Yura Dövrü Parkı, Kral Şir, Buz Dövrü, Oyuncaq Hekayəsi, Şrek, Hörümçək Adam, Dəmir Adam, Qisasçılar, Betmen, Coker, Qladiator, Terminator, Rembo, Rokki, Forsaj, Karib Dənizi Piratları, Evdə Tək, Godzilla, Kinq Konq, Çənələr, İnterstellar, Başlanğıc, Barbi, Xaç Atası, Forrest Qamp, Ceyms Bond, Maska, Alatoran, Cumanci, Squid Game, Breaking Bad, Game of Thrones, Friends, Şerlok, Stranger Things, La Casa de Papel, Möhtəşəm Yüzil, Qurdlar Vadisi, Arşın mal alan, O olmasın bu olsun, Ögey ana, Uzaq sahillərdə, Yeddi oğul istərəm, Dəli Kür, Bəxt üzüyü, Bir məhəlləli iki oğlan, Əhməd haradadır, Qayınana, Böyük dayaq, Görüş, Nəsimi, Babək, Şərikli çörək, Bizim Cəbiş müəllim'),
+    X('brands', 'Markalar', '🛍️', 'Coca-Cola, Pepsi, McDonald\'s, KFC, Burger King, Starbucks, Nike, Adidas, Puma, Zara, Gucci, Louis Vuitton, Chanel, Rolex, Apple, Samsung, Xiaomi, Sony, PlayStation, Nintendo, Google, YouTube, Instagram, TikTok, WhatsApp, Facebook, Netflix, Spotify, Amazon, Bolt, Uber, Wolt, Mercedes, BMW, Audi, Toyota, Tesla, Ferrari, Lamborghini, Porsche, Lada, Red Bull, Nutella, Snickers, Oreo, Kinder, Lays, Lego, Barbie, IKEA, Colgate, Nivea, SOCAR, Azercell, AZAL, Kapital Bank, Bravo, Araz, Bakı Elektronika'),
   ];
   const allPacks = () => [...EXTRA, ...WORD_PACKS];
 
@@ -70,12 +72,58 @@
     }, { cls });
   }
 
+  // ---------- Motion ----------
+  const TILT = 50;       // degrees from upright that count as an answer
+  const UPRIGHT = 25;    // back within this angle = ready for the next answer
+  const HOLD_MS = 250;   // the angle has to be held this long, so a jolt is never an answer
+  const SMOOTH_MS = 150; // low-pass filter: keeps gravity, drops hand shake
+
+  // Calls S.onTilt(true|false) on a deliberate tilt, and keeps the sideways stage the right way up.
+  function watchMotion() {
+    const st = S.settings;
+    let v = null, last = 0, armed = false, zone = 0, since = 0;
+    const onMotion = (e) => {
+      const g = e.accelerationIncludingGravity;
+      if (!g || g.x === null || g.y === null || g.z === null) return;
+      const now = Date.now();
+      const sign = isIOS ? -1 : 1; // make the vector point up on both platforms
+      const raw = [g.x * sign, g.y * sign, g.z * sign];
+      const k = v ? (now - last) / (SMOOTH_MS + now - last) : 1;
+      v = v ? v.map((a, i) => a + (raw[i] - a) * k) : raw;
+      last = now;
+      const len = Math.hypot(...v);
+      if (len < 3) return; // free fall / no usable reading
+
+      // Which long edge is up? Only matters while the page itself is still portrait (see .head-stage)
+      if (Math.abs(v[0]) > len * 0.6) document.documentElement.classList.toggle('head-flip', v[0] < 0);
+
+      const deg = Math.asin(Math.max(-1, Math.min(1, -v[2] / len))) * 180 / Math.PI * (st.invert ? -1 : 1); // >0: screen toward the floor
+      const z = deg > TILT ? 1 : deg < -TILT ? -1 : Math.abs(deg) < UPRIGHT ? 0 : null;
+      if (z !== zone) { zone = z; since = now; }
+      if (z === null || now - since < HOLD_MS) return;
+      if (z === 0) armed = true;
+      else if (armed && S.onTilt) { armed = false; S.onTilt(z > 0); }
+    };
+    window.addEventListener('devicemotion', onMotion);
+    motionOff = () => window.removeEventListener('devicemotion', onMotion);
+  }
+
+  // Biggest font size at which the word still fits its box
+  function fitWord(el) {
+    let size = 150;
+    do { el.style.fontSize = size + 'px'; size -= 6; }
+    while (size > 24 && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight));
+  }
+
   function countdown() {
+    stop();
     S.phase = 'count';
+    S.onTilt = null;
+    watchMotion();
     try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
     let n = 3;
-    render(`<div class="pass"><div class="muted" style="font-size:20px">Telefonu alnına qoy 🤳</div><div class="word-big" id="cd" style="font-size:120px">3</div>
-      <div class="muted">Ekran dostlarına baxsın</div></div>`, {}, { cls: 'head-play' });
+    render(`<div class="head-stage"><div class="pass"><div style="font-size:20px">Telefonu yan tut və alnına qoy 🤳</div><div class="word-big" id="cd" style="font-size:120px">3</div>
+      <div>Ekran dostlarına baxsın</div></div></div>`, {}, { cls: 'head-play' });
     const iv = setInterval(() => {
       n--;
       const el = document.getElementById('cd');
@@ -88,10 +136,10 @@
     S.phase = 'play';
     const st = S.settings;
     const pack = allPacks().find((p) => p.id === st.pack);
-    let deck = shuffle(pack.words.map((x) => x.w));
+    const next = () => App.Fresh.pick('forehead', pack.words, (x) => x.w).w;
     const results = [];
     let left = st.seconds;
-    let word = deck.pop();
+    let word = next();
     let locked = false;
     render(`
       <div class="head-stage" id="stage">
@@ -101,6 +149,12 @@
       </div>`, { skip: () => answer(false), ok: () => answer(true) }, { cls: 'head-play' });
     const stage = document.getElementById('stage');
     const wEl = document.getElementById('w');
+    const show = (text) => { wEl.textContent = text; fitWord(wEl); };
+    const refit = () => fitWord(wEl);
+    refit();
+    window.addEventListener('resize', refit);
+    const offMotion = motionOff;
+    motionOff = () => { offMotion(); window.removeEventListener('resize', refit); };
 
     function answer(ok) {
       if (locked || S.phase !== 'play') return;
@@ -109,31 +163,17 @@
       vibrate(ok ? [40, 40, 40] : 120);
       beep(ok ? 880 : 220);
       stage.classList.add(ok ? 'flash-ok' : 'flash-skip');
-      wEl.textContent = ok ? 'TAPDIN! 🎉' : 'KEÇ ⏭';
+      show(ok ? 'TAPDIN! 🎉' : 'KEÇ ⏭');
       setTimeout(() => {
         if (S.phase !== 'play') return;
-        if (!deck.length) deck = shuffle(pack.words.map((x) => x.w));
-        word = deck.pop();
+        word = next();
         stage.classList.remove('flash-ok', 'flash-skip');
-        wEl.textContent = word;
-        // in tilt mode wait until the phone is back upright
-        if (!st.tilt) locked = false; else S.needNeutral = true;
+        show(word);
+        locked = false;
       }, 900);
     }
 
-    if (st.tilt) {
-      S.needNeutral = false;
-      const onMotion = (e) => {
-        const g = e.accelerationIncludingGravity;
-        if (!g || g.z === null) return;
-        let z = g.z * (isIOS ? 1 : -1) * (st.invert ? -1 : 1); // >0: screen tilted toward the floor
-        if (S.needNeutral) { if (Math.abs(z) < 3.5) { S.needNeutral = false; locked = false; } return; }
-        if (z > 7) answer(true);
-        else if (z < -7) answer(false);
-      };
-      window.addEventListener('devicemotion', onMotion);
-      motionOff = () => window.removeEventListener('devicemotion', onMotion);
-    }
+    if (st.tilt) S.onTilt = answer;
 
     timer = setInterval(() => {
       left--;
@@ -176,7 +216,7 @@
       <p>1. Kateqoriya seç və <strong>Başla</strong>ya bas.</p>
       <p>2. Telefonu üfüqi (yan) tut və ekranı dostlarına tərəf alnına qoy.</p>
       <p>3. Dostların ekrandakı sözü izah edir, mahnı oxuyur və ya göstərir. Sən tapmağa çalışırsan.</p>
-      <p>4. Tapdın? Telefonu <strong>aşağı əy</strong> ✅. Çətindir? <strong>Yuxarı əy</strong> ⏭. Əyilmə işləmirsə, ekranın sağ/sol tərəfinə toxun.</p>
+      <p>4. Tapdın? Telefonu <strong>aşağı əy</strong> ✅. Çətindir? <strong>Yuxarı əy</strong> ⏭. Sonra telefonu yenidən düz tut. Əyilmə işləmirsə, aşağıdakı düymələrə toxun.</p>
       <p>5. Vaxt bitəndə telefonu növbəti oyunçuya ver. Ən çox söz tapan qalib!</p>
       <button class="btn" data-close>Anladım</button>`, (el, close) => el.querySelector('[data-close]').onclick = close);
   }

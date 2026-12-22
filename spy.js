@@ -23,9 +23,9 @@
     L('Pirat gəmisi', '🏴‍☠️', 'Kapitan, Aşpaz, Matros, Topçu, Əsir, Kayutçu, Xəzinə ovçusu'),
     L('Qütb stansiyası', '🧊', 'Alim, Rəis, Həkim, Geoloq, Radist, Meteoroloq, Aşpaz'),
     L('Polis bölməsi', '🚓', 'Detektiv, Vəkil, Jurnalist, Şübhəli, Arxivçi, Növbətçi polis, Kriminalist'),
-    L('Məktəb', '🏫', 'Müəllim, Şagird, Direktor, Gözətçi, Aşbaz, Psixoloq, Valideyn'),
+    L('Məktəb', '🏫', 'Müəllim, Şagird, Direktor, Gözətçi, Aşpaz, Psixoloq, Valideyn'),
     L('Kosmik stansiya', '🚀', 'Kosmonavt, Komandir, Mühəndis, Alim, Həkim, Turist, Yadplanetli'),
-    L('Supermarket', '🛒', 'Kassir, Müştəri, Mühafizəçi, Rəf düzən, Qəssab, Menecer, Kuryer'),
+    L('Supermarket', '🛒', 'Kassir, Müştəri, Mühafizəçi, Anbar işçisi, Qəssab, Menecer, Kuryer'),
     L('Teatr', '🎭', 'Aktyor, Rejissor, Tamaşaçı, Suflyor, Qarderobçu, İşıqçı, Bilet satıcısı'),
     L('Universitet', '🎓', 'Professor, Tələbə, Dekan, Laborant, Kitabxanaçı, Gözətçi, Qəbul komissiyası'),
     L('Zoopark', '🦁', 'Baxıcı, Baytar, Ziyarətçi, Fotoqraf, Bilet satıcısı, Uşaq, Direktor'),
@@ -34,7 +34,7 @@
     L('Bərbərxana', '💈', 'Bərbər, Müştəri, Manikürçü, Kassir, Şagird, Kosmetoloq, Növbə gözləyən'),
     L('Muzey', '🏛️', 'Bələdçi, Turist, Mühafizəçi, Rəssam, Oğru, Bərpaçı, Direktor'),
     L('Hava limanı', '🛫', 'Pilot, Gömrük işçisi, Sərnişin, Mühafizəçi, Qeydiyyat işçisi, Taksi sürücüsü, Satıcı'),
-    L('Şadlıq sarayı', '🎉', 'Müdir, Ofisiant, Müğənni, Qonaq, Aşpaz, Fotoqraf, Dekorator'),
+    L('Ad günü məclisi', '🎂', 'Ad günü sahibi, Kloun, Nənə, Fotoqraf, Çağırılmamış qonaq, Sinif yoldaşı, Tort gətirən'),
     L('Çayxana', '🫖', 'Çayçı, Nərd oynayan, Qəzet oxuyan, Müştəri, Sahibkar, Qonşu, Turist'),
     L('Bazar', '🧺', 'Satıcı, Alıcı, Hambal, Kassir, Polis, Turist, Bazarlıq edən nənə'),
     L('Metro', '🚇', 'Maşinist, Sərnişin, Növbətçi, Musiqiçi, Dilənçi, Polis, Tələbə'),
@@ -46,6 +46,26 @@
     L('Ferma', '🚜', 'Fermer, Traktorçu, Baytar, Fəhlə, Sağıcı, Qonşu, Satıcı'),
     L('Kitabxana', '📚', 'Kitabxanaçı, Oxucu, Tələbə, Yazıçı, Gözətçi, Uşaq, Arxivçi'),
     L('Konsert', '🎤', 'Müğənni, Azarkeş, Səs operatoru, Mühafizəçi, Gitaraçı, Menecer, Barabançı'),
+    L('Həbsxana', '⛓️', 'Məhbus, Nəzarətçi, Rəis, Vəkil, Ziyarətçi, Aşpaz, Qaçış planı quran'),
+    L('Məhkəmə', '⚖️', 'Hakim, Vəkil, Prokuror, Şahid, Müttəhim, Katib, Jurnalist'),
+    L('Yanğınsöndürmə idarəsi', '🚒', 'Yanğınsöndürən, Rəis, Sürücü, Dispetçer, Təzə işçi, Həkim, Mexanik'),
+    L('Televiziya studiyası', '📺', 'Aparıcı, Operator, Rejissor, Qonaq, Qrimçi, Səs operatoru, Tamaşaçı'),
+    L('Lunapark', '🎡', 'Uşaq, Valideyn, Bilet satıcısı, Karusel operatoru, Pambıq şəkər satan, Kloun, Mexanik'),
+    L('Avtoservis', '🔧', 'Usta, Şagird, Müştəri, Sahibkar, Rəngsaz, Ehtiyat hissə satıcısı, Kassir'),
+    L('Xizək kurortu', '⛷️', 'Təlimçi, Snoubordçu, Turist, Xilasedici, Kanat yolu operatoru, Yeni başlayan, Otel işçisi'),
+    L('Neft platforması', '🛢️', 'Neftçi, Mühəndis, Vertolyot pilotu, Aşpaz, Rəis, Dalğıc, Həkim'),
+    L('Uşaq bağçası', '🧒', 'Tərbiyəçi, Uşaq, Müdirə, Aşpaz, Tibb bacısı, Valideyn, Musiqi müəllimi'),
+    L('Hamam', '🧖', 'Kisəçi, Müştəri, Kassir, Masajçı, Çayçı, Ocaqçı, Təmizlikçi'),
+    L('Akvapark', '🏊', 'Xilasedici, Uşaq, Turist, Bilet satıcısı, Üzgüçülük məşqçisi, Fotoqraf, Dondurma satan'),
+    L('Çadır düşərgəsi', '🏕️', 'Bələdçi, Turist, Aşpaz, Gitara çalan, Skaut, Ayıdan qorxan, Təbiət fotoqrafı'),
+    L('Formula 1 yarışı', '🏎️', 'Pilot, Mexanik, Komanda rəisi, Şərhçi, Azarkeş, Marşal, Sponsor'),
+    L('İnternet klub', '🎮', 'Oyunçu, Administrator, Dərsdən qaçan, Strimer, Kompüter ustası, Növbə gözləyən, Axtarışa çıxan valideyn'),
+    L('Səfirlik', '🛂', 'Səfir, Konsul, Mühafizəçi, Viza istəyən, Tərcüməçi, Katibə, Sürücü'),
+    L('Baytar klinikası', '🐶', 'Baytar, Pişik sahibi, İt sahibi, Assistent, Qeydiyyatçı, Heyvan xilasedicisi, Tutuquşu sahibi'),
+    L('Gecə klubu', '🪩', 'DJ, Barmen, Rəqqasə, Mühafizəçi, Qonaq, Müdir, Taksi sürücüsü'),
+    L('Yanacaqdoldurma məntəqəsi', '⛽', 'Doldurucu, Kassir, Sürücü, Yük maşını sürücüsü, Müdir, Qəhvə alan, Motosikletçi'),
+    L('Aptek', '💊', 'Əczaçı, Xəstə, Nənə, Kassir, Dərman nümayəndəsi, Təcili resept gətirən, Müdir'),
+    L('Tikinti meydançası', '🏗️', 'Bənna, Mühəndis, Kran operatoru, Memar, Gözətçi, Fəhlə, Mənzil alıcısı'),
   ];
 
   const SKEY = 'og_spy_v1';
@@ -130,7 +150,7 @@
     const st = S.settings;
     const n = S.names.length;
     S.pool = shuffle(LOCATIONS).slice(0, st.count).sort((a, b) => a.name.localeCompare(b.name, 'az'));
-    S.loc = S.pool[Math.floor(Math.random() * S.pool.length)];
+    S.loc = App.Fresh.pick('spy', S.pool, (l) => l.name);
     const k = st.spies === 'random' ? 1 + Math.floor(Math.random() * maxSpies(n)) : st.spies;
     const spyIdx = new Set(shuffle([...Array(n).keys()]).slice(0, k));
     const roles = shuffle(S.loc.roles);

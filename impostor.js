@@ -180,7 +180,7 @@
     const st = S.st;
     const n = S.players.length;
     const pool = st.packs.map(packById).filter(Boolean).flatMap((p) => p.words.map((w) => ({ ...w, pack: p })));
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const pick = App.Fresh.pick('impostor', pool, (x) => x.w);
     // Impostor's word: similar word (Şübhəli) or another word from the same pack (alternativ söz)
     let impWord = null;
     if (st.mode === 'sus') impWord = pick.s || otherWord(pick);

@@ -96,6 +96,26 @@ const App = (() => {
     label: (g) => g.name || g.players.join(', '),
   };
 
+  // Random choice that skips what this phone has already shown, until everything in the list has had its turn
+  const Fresh = {
+    pick(key, items, nameOf) {
+      const k = 'og_seen_' + key;
+      let seen;
+      try { seen = JSON.parse(localStorage.getItem(k)) || []; } catch (_) { seen = []; }
+      let left = items.filter((x) => !seen.includes(nameOf(x)));
+      if (!left.length) {
+        const names = new Set(items.map(nameOf));
+        const last = seen[seen.length - 1];
+        seen = seen.filter((n) => !names.has(n));
+        left = items.length > 1 ? items.filter((x) => nameOf(x) !== last) : items;
+      }
+      const x = left[Math.floor(Math.random() * left.length)];
+      seen.push(nameOf(x));
+      try { localStorage.setItem(k, JSON.stringify(seen)); } catch (_) {}
+      return x;
+    },
+  };
+
   // Game catalogue — everything unlocked. section: 'role' (gizli rol) or 'team' (komanda)
   const GAMES = [
     { id: 'murder', name: 'Qatil', emoji: '🔪', desc: 'Göz vuraraq öldür, tutulma', grad: 'linear-gradient(135deg,#7f1d1d,#ef4444)', section: 'role' },
@@ -104,7 +124,6 @@ const App = (() => {
     { id: 'impostor', name: 'Saxtakar', emoji: '🕵️', desc: 'Hamı sözü bilir, biri bilmir', grad: 'linear-gradient(135deg,#9a3412,#f97316)', section: 'role' },
     { id: 'spy', name: 'Casus', emoji: '🗺️', desc: 'Məkanı bilməyən casusu tap', grad: 'linear-gradient(135deg,#064e3b,#10b981)', section: 'role' },
     { id: 'artist', name: 'Saxta Rəssam', emoji: '🎨', desc: 'Birlikdə çəkin, saxtakarı tapın', grad: 'linear-gradient(135deg,#701a75,#d946ef)', section: 'role' },
-    { id: 'mime', name: 'Pantomima', emoji: '🤹', desc: 'Danışmadan göstər, komandan tapsın', grad: 'linear-gradient(135deg,#164e63,#06b6d4)', section: 'team' },
     { id: 'forehead', name: 'Alnındakı Ad', emoji: '🤳', desc: 'Telefonu alnına qoy, sözü tap', grad: 'linear-gradient(135deg,#0e7490,#a3e635)', section: 'team' },
     { id: 'bomb', name: 'Bomba', emoji: '💣', desc: 'Söz de, ötür, partlama!', grad: 'linear-gradient(135deg,#450a0a,#f97316)', section: 'team' },
     { id: 'alias', name: 'Söz İzahı', emoji: '💬', desc: 'Sözü demədən izah et', grad: 'linear-gradient(135deg,#78350f,#f59e0b)', section: 'team' },
@@ -141,7 +160,7 @@ const App = (() => {
   }
 
   return {
-    start: home, home, render, toast, ask, esc, avatar, colorOf, shuffle, vibrate, Players, Groups,
+    start: home, home, render, toast, ask, esc, avatar, colorOf, shuffle, vibrate, Players, Groups, Fresh,
     register(id, impl) { games[id] = impl; },
   };
 })();

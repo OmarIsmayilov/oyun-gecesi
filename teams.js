@@ -1,27 +1,21 @@
-// Team games: Pantomima (act it out) and Söz İzahı (explain it without saying it).
-// Same engine: two teams, timed turns, the explainer rotates, first team to the target wins.
+// Söz İzahı — explain the word without saying it or the five forbidden ones.
+// Two teams, timed turns, the explainer rotates, first team to the target wins.
 (() => {
   const { render, esc, avatar, shuffle, vibrate } = App;
   const { sheet } = App.ui;
 
   const CONFIGS = {
-    mime: {
-      id: 'mime', title: 'Pantomima', emoji: '🤹', cls: 'mime-theme', skey: 'og_mime_v1',
-      blurb: 'Sözü səssizcə, yalnız jestlərlə göstər. Komandan nə qədər çox söz tapsa, bir o qədər xal!',
-      verb: 'göstərən', act: 'Göstər — danışmaq olmaz! 🤐',
-      rules: ['Komandalara bölünün', 'Növbəli oyunçu sözü <strong>danışmadan</strong>, yalnız jest və mimika ilə göstərir.', 'Komanda yoldaşları tapmağa çalışır. Tapılan hər söz +1 xal.', 'Çətin sözü keçmək olar (ayardan asılı olaraq −1 xal).'],
-      defaults: { seconds: 60, target: 20, skipPenalty: false, packs: ['animals', 'jobs', 'sports', 'objects'] },
-    },
     alias: {
       id: 'alias', title: 'Söz İzahı', emoji: '💬', cls: 'alias-theme', skey: 'og_alias_v1',
-      blurb: 'Sözü komandana izah et, amma özünü və qadağan olunmuş sözü demə! Vaxt azdır, tez ol.',
+      blurb: 'Sözü komandana izah et, amma özünü və altındakı 5 qadağan sözü demə! Vaxt azdır, tez ol.',
       verb: 'izah edən', act: 'İzah et — sözün özünü demək olmaz!',
-      rules: ['Komandalara bölünün', 'Növbəli oyunçu sözü başqa sözlərlə izah edir. Sözün özünü, kökünü və qadağan sözü demək olmaz.', 'Komanda yoldaşları tapmağa çalışır. Tapılan hər söz +1 xal.', 'Keçilən söz −1 xal (ayarda söndürmək olar).'],
+      rules: ['Komandalara bölünün', 'Növbəli oyunçu sözü başqa sözlərlə izah edir. Sözün özünü, kökünü və ekrandakı 5 qadağan sözü demək olmaz.', 'Komanda yoldaşları tapmağa çalışır. Tapılan hər söz +1 xal.', 'Keçilən söz −1 xal (ayarda söndürmək olar).'],
       defaults: { seconds: 60, target: 30, skipPenalty: true, taboo: true, packs: ['places', 'objects', 'food', 'jobs'] },
     },
   };
 
   function make(C) {
+    const PACKS = ALIAS_PACKS;
     let S = null;
     let timer = null;
     const stopTimer = () => { if (timer) clearInterval(timer); timer = null; };
@@ -70,8 +64,8 @@
     function setup() {
       S.phase = 'setup';
       const st = S.settings;
-      st.packs = st.packs.filter((id) => WORD_PACKS.some((p) => p.id === id));
-      if (!st.packs.length) st.packs = [WORD_PACKS[0].id];
+      st.packs = st.packs.filter((id) => PACKS.some((p) => p.id === id));
+      if (!st.packs.length) st.packs = [PACKS[0].id];
       render(`
         ${topbar(C.title)}
         <div class="stack grow">
@@ -89,10 +83,10 @@
             <button class="opt opt-btn" data-act="sec"><div class="grow opt-t">⏱️ Növbə vaxtı</div><strong>${st.seconds} san ›</strong></button>
             <button class="opt opt-btn" data-act="target"><div class="grow opt-t">🏁 Qələbə xalı</div><strong>${st.target} ›</strong></button>
             <div class="opt"><div class="grow"><div class="opt-t">⏭ Keçmək −1 xal</div></div><button class="switch ${st.skipPenalty ? 'on' : ''}" data-act="pen"></button></div>
-            ${C.id === 'alias' ? `<div class="opt"><div class="grow"><div class="opt-t">🚫 Qadağan söz</div><div class="opt-d">Sözə yaxın bir söz də demək olmaz</div></div><button class="switch ${st.taboo ? 'on' : ''}" data-act="taboo"></button></div>` : ''}
+            <div class="opt"><div class="grow"><div class="opt-t">🚫 Qadağan sözlər</div><div class="opt-d">Hər sözlə birlikdə 5 yaxın söz də demək olmaz</div></div><button class="switch ${st.taboo ? 'on' : ''}" data-act="taboo"></button></div>
           </div>
           <div class="row" style="justify-content:space-between"><div class="section-title" style="margin:8px 0 0">Söz paketləri</div><button class="link" data-act="all">Hamısını seç</button></div>
-          <div class="packs">${WORD_PACKS.map((p) => `<button class="pack ${st.packs.includes(p.id) ? 'on' : ''}" data-act="pack:${p.id}">
+          <div class="packs">${PACKS.map((p) => `<button class="pack ${st.packs.includes(p.id) ? 'on' : ''}" data-act="pack:${p.id}">
             ${st.packs.includes(p.id) ? '<span class="tick">✓</span>' : ''}<span class="pack-e">${p.emoji}</span><span class="pack-n">${esc(p.name)}</span></button>`).join('')}</div>
           <button class="btn" data-act="go">Başla</button>
         </div>`, {
@@ -107,7 +101,7 @@
         target: () => App.ui.numberSheet({ title: 'Qələbə xalı', value: st.target / 5, min: 1, max: 20, unit: '× 5 xal', onConfirm: (v) => { st.target = v * 5; save(); setup(); } }),
         pen: () => { st.skipPenalty = !st.skipPenalty; save(); setup(); },
         taboo: () => { st.taboo = !st.taboo; save(); setup(); },
-        all: () => { st.packs = st.packs.length === WORD_PACKS.length ? [WORD_PACKS[0].id] : WORD_PACKS.map((p) => p.id); save(); setup(); },
+        all: () => { st.packs = st.packs.length === PACKS.length ? [PACKS[0].id] : PACKS.map((p) => p.id); save(); setup(); },
         pack: (id) => { const i = st.packs.indexOf(id); if (i >= 0) { if (st.packs.length > 1) st.packs.splice(i, 1); } else st.packs.push(id); save(); setup(); },
         go: begin,
       }, { cls });
@@ -116,16 +110,13 @@
 
     function begin() {
       if (S.teams.some((t) => !t.players.length)) return App.toast('Hər komandada ən azı 1 oyunçu olmalıdır');
-      S.deck = shuffle(WORD_PACKS.filter((p) => S.settings.packs.includes(p.id)).flatMap((p) => p.words));
+      S.pool = PACKS.filter((p) => S.settings.packs.includes(p.id)).flatMap((p) => p.words);
       S.teams.forEach((t) => { t.score = 0; t.turn = 0; });
       S.cur = Math.floor(Math.random() * 2);
       S.turns = 0;
       ready();
     }
-    const nextWord = () => {
-      if (!S.deck.length) S.deck = shuffle(WORD_PACKS.filter((p) => S.settings.packs.includes(p.id)).flatMap((p) => p.words));
-      return S.deck.pop();
-    };
+    const nextWord = () => App.Fresh.pick('alias', S.pool, (x) => x.w);
 
     function scoreRow() {
       return `<div class="row" style="align-items:stretch">${S.teams.map((t, i) => `<div class="score-card ${TEAM_STYLE[i]}" ${i === S.cur ? 'style="outline:2px solid var(--tc)"' : ''}>
@@ -161,7 +152,7 @@
             <div class="grow"></div>
             <div class="card" style="padding:28px 16px">
               <div class="word-big">${esc(word.w)}</div>
-              ${C.id === 'alias' && S.settings.taboo && word.s ? `<div class="center" style="margin-top:12px;color:var(--red);font-weight:700">🚫 ${esc(word.s)}</div>` : ''}
+              ${S.settings.taboo ? `<div class="taboo"><div class="taboo-t">🚫 Bunları demə</div>${word.taboo.map((x) => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
             </div>
             <div class="center muted">Tapılan: <strong style="color:var(--text)">${results.filter((r) => r.ok).length}</strong> · Keçilən: ${results.filter((r) => !r.ok).length}</div>
             <div class="grow"></div>

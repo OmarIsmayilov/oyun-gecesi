@@ -198,7 +198,7 @@
   function nightIntro() {
     S.round++;
     S.phase = 'night';
-    S.night = { order: shuffle(alive()), idx: 0, mafiaVotes: {}, donPick: null, maniac: null, save: null, visit: null, visitor: null, sniper: null, kamikaze: null, kamikazeBy: null };
+    S.night = { order: shuffle(alive()), idx: 0, mafiaVotes: {}, /* voter -> target */ maniac: null, save: null, visit: null, visitor: null, sniper: null, kamikaze: null, kamikazeBy: null };
     render(`
       ${topbar(`Gecə ${S.round}`)}
       <div class="pass">
@@ -261,12 +261,12 @@
     switch (p.role) {
       case 'mafia':
         return pick(p, { title: 'Kimi öldürürsən? 🔫', sub: 'Mafiyalar fərqli seçsə, ən çox səs alan ölür (bərabərlikdə Donun seçimi).',
-          list: alive().filter((q) => !isMafia(q)), onPick: (n) => { N.mafiaVotes[n] = (N.mafiaVotes[n] || 0) + 1; done(); } });
+          list: alive().filter((q) => !isMafia(q)), onPick: (n) => { N.mafiaVotes[p.name] = n; done(); } });
       case 'don':
         return pick(p, { title: 'Kimi öldürürsən? 🎩', sub: 'Bərabərlik olsa, sənin seçimin keçir.',
           list: alive().filter((q) => !isMafia(q)),
           onPick: (n) => {
-            N.mafiaVotes[n] = (N.mafiaVotes[n] || 0) + 1; N.donPick = n;
+            N.mafiaVotes[p.name] = n;
             pick(p, { title: 'Kim Komissardır? 🔎', sub: 'Bir nəfəri yoxla.', list: others,
               onPick: (c) => result(byName(c).role === 'detective', c, 'KOMİSSARDIR!', 'Komissar deyil', '🔍', '🙂') });
           } });
@@ -324,12 +324,13 @@
     const mafiaVoters = alive().filter((q) => isMafia(q) && !blocked(q.name));
     let mafiaVictim = null;
     if (mafiaVoters.length) {
-      const entries = Object.entries(N.mafiaVotes);
-      if (entries.length) {
-        const max = Math.max(...entries.map((e) => e[1]));
-        const top = entries.filter((e) => e[1] === max).map((e) => e[0]);
-        mafiaVictim = N.donPick && top.includes(N.donPick) ? N.donPick : top[Math.floor(Math.random() * top.length)];
-      }
+      const tally = {};
+      mafiaVoters.forEach((q) => { const t = N.mafiaVotes[q.name]; tally[t] = (tally[t] || 0) + 1; });
+      const max = Math.max(...Object.values(tally));
+      const top = Object.keys(tally).filter((t) => tally[t] === max);
+      const don = mafiaVoters.find((q) => q.role === 'don');
+      const donPick = don && N.mafiaVotes[don.name];
+      mafiaVictim = top.includes(donPick) ? donPick : top[Math.floor(Math.random() * top.length)];
     }
     const doctor = actorOf('doctor');
     const save = doctor && !blocked(doctor.name) ? N.save : null;

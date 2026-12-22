@@ -230,7 +230,6 @@ code { background: var(--card2); padding: 1px 5px; border-radius: 6px; }
 .spy-theme { --accent: #059669; --accent2: #10b981; }
 .wolf-theme { --accent: #6d28d9; --accent2: #8b5cf6; }
 .art-theme { --accent: #c026d3; --accent2: #e879f9; }
-.mime-theme { --accent: #0891b2; --accent2: #22d3ee; }
 .alias-theme { --accent: #d97706; --accent2: #f59e0b; }
 .swipe-btns { display: flex; gap: 12px; }
 .swipe-btns .btn { flex: 1; padding: 20px 10px; font-size: 18px; }
@@ -289,16 +288,23 @@ h2 { font-size: clamp(20px, 6vw, 26px); }
 
 /* ---- Alnındakı Ad ---- */
 .head-theme { --accent: #0891b2; --accent2: #65a30d; }
-#app.head-play { background: linear-gradient(135deg, #0e7490, #0891b2); min-height: 100vh; min-height: 100dvh; padding-top: max(10px, env(safe-area-inset-top)); }
-.head-stage { flex: 1; display: flex; flex-direction: column; border-radius: 24px; transition: background .2s; }
+#app.head-play { background: linear-gradient(135deg, #0e7490, #0891b2); max-width: none; animation: none; }
+/* Always sideways: if the page is still portrait (iOS cannot lock orientation), turn the stage itself */
+.head-stage { position: fixed; inset: 0; display: flex; flex-direction: column; transition: background .2s;
+  padding: 10px max(20px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+@media (orientation: portrait) {
+  .head-stage { inset: auto; top: 50%; left: 50%; width: 100vh; width: 100dvh; height: 100vw;
+    padding: 10px max(20px, env(safe-area-inset-top), env(safe-area-inset-bottom)); transform: translate(-50%, -50%) rotate(90deg); }
+  .head-flip .head-stage { transform: translate(-50%, -50%) rotate(-90deg); }
+}
 .head-stage.flash-ok { background: #16a34a; }
 .head-stage.flash-skip { background: #ea580c; }
-.head-top { display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 900; padding: 6px 10px; }
-.head-word { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px;
-  font-size: clamp(40px, 12vw, 96px); font-weight: 900; line-height: 1.05; word-break: break-word; }
-@media (orientation: landscape) { .head-word { font-size: clamp(44px, 11vh, 110px); } #app.head-play { max-width: none; } }
-.head-taps { display: flex; gap: 10px; padding: 8px 0 4px; }
-.head-taps button { flex: 1; border: 0; border-radius: 18px; padding: 18px; font: inherit; font-weight: 800; font-size: 18px; color: #fff;
+.head-top { display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 900; padding: 0 10px; }
+.head-word { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 900; line-height: 1.05; }
+/* Kept away from the short edges, where the fingers hold the phone */
+.head-taps { display: flex; gap: 10px; padding: 4px 18% 0; }
+.head-taps button { flex: 1; border: 0; border-radius: 16px; padding: 12px; font: inherit; font-weight: 800; font-size: 18px; color: #fff;
   background: rgba(0,0,0,.22); cursor: pointer; }
 
 /* ---- Bomba ---- */
@@ -310,3 +316,8 @@ h2 { font-size: clamp(20px, 6vw, 26px); }
 #app.boom-bg { background: radial-gradient(circle, #f97316 0%, #7f1d1d 55%, #000 100%); min-height: 100vh; min-height: 100dvh; }
 .boom-anim { animation: boom .5s ease-out; }
 @keyframes boom { from { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.3); } to { transform: scale(1); opacity: 1; } }
+
+/* ---- Söz İzahı: forbidden words ---- */
+.taboo { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); text-align: center;
+  font-size: 20px; font-weight: 700; line-height: 1.5; }
+.taboo-t { color: #f87171; font-size: 14px; }

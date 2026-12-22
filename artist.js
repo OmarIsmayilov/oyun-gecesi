@@ -51,7 +51,7 @@
   function setup() {
     S.phase = 'setup';
     const st = S.settings;
-    st.packs = st.packs.filter((id) => WORD_PACKS.some((p) => p.id === id));
+    st.packs = st.packs.filter((id) => DRAW_PACKS.some((p) => p.id === id));
     if (!st.packs.length) st.packs = ['objects'];
     const n = S.names.length;
     const maxF = Math.max(1, Math.floor((n - 1) / 4));
@@ -66,14 +66,14 @@
         </div>
         <div class="row" style="justify-content:space-between"><div class="section-title" style="margin:8px 0 0">Söz paketləri</div>
           <button class="link" data-act="all">Hamısını seç</button></div>
-        <div class="packs">${WORD_PACKS.map((p) => `<button class="pack ${st.packs.includes(p.id) ? 'on' : ''}" data-act="pack:${p.id}">
+        <div class="packs">${DRAW_PACKS.map((p) => `<button class="pack ${st.packs.includes(p.id) ? 'on' : ''}" data-act="pack:${p.id}">
           ${st.packs.includes(p.id) ? '<span class="tick">✓</span>' : ''}<span class="pack-e">${p.emoji}</span><span class="pack-n">${esc(p.name)}</span></button>`).join('')}</div>
         <button class="btn" data-act="go">Kartları payla</button>
       </div>`, {
       ...common, exit: players,
       rounds: () => App.ui.numberSheet({ title: 'Dövrə sayı', value: st.rounds, min: 1, max: 4, onConfirm: (v) => { st.rounds = v; saveSettings(); setup(); } }),
       fakes: () => App.ui.numberSheet({ title: 'Saxta rəssam sayı', value: st.fakes, min: 1, max: maxF, onConfirm: (v) => { st.fakes = v; saveSettings(); setup(); } }),
-      all: () => { st.packs = st.packs.length === WORD_PACKS.length ? ['objects'] : WORD_PACKS.map((p) => p.id); saveSettings(); setup(); },
+      all: () => { st.packs = st.packs.length === DRAW_PACKS.length ? ['objects'] : DRAW_PACKS.map((p) => p.id); saveSettings(); setup(); },
       pack: (id) => {
         const i = st.packs.indexOf(id);
         if (i >= 0) { if (st.packs.length > 1) st.packs.splice(i, 1); } else st.packs.push(id);
@@ -86,17 +86,14 @@
   function deal() {
     const st = S.settings;
     const packId = st.packs[Math.floor(Math.random() * st.packs.length)];
-    const pack = WORD_PACKS.find((p) => p.id === packId);
+    const pack = DRAW_PACKS.find((p) => p.id === packId);
     S.pack = pack;
-    S.word = pack.words[Math.floor(Math.random() * pack.words.length)].w;
+    S.word = App.Fresh.pick('artist', pack.words, (x) => x.w).w;
     const n = S.names.length;
     const fakes = new Set(shuffle([...Array(n).keys()]).slice(0, st.fakes));
     const colors = shuffle(COLORS);
     S.players = S.names.map((name, i) => ({ name, fake: fakes.has(i), color: colors[i % colors.length] }));
-    // Drawing order: a fake artist never starts
-    let order = shuffle(S.players);
-    while (order[0].fake && order.some((p) => !p.fake)) order = shuffle(S.players);
-    S.order = order;
+    S.order = shuffle(S.players); // fully random: the order must not hint at who the fake is
     S.strokes = [];
     S.turn = 0;
     S.idx = 0;
